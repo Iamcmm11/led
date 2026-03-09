@@ -1,5 +1,6 @@
 ﻿#include "system_monitor/system_monitor_probe.hpp"
 
+#include <cstring>
 #include <limits>
 
 extern "C" {
@@ -12,6 +13,17 @@ extern "C" {
 // Module 层实现：
 // 通过 FreeRTOS API 获取底层运行时状态。
 namespace Module {
+namespace {
+
+// 过滤固定系统线程，避免其小栈配置长期触发业务告警。
+bool ShouldIgnoreForStackAlert(const char* task_name) {
+  if (task_name == nullptr) {
+    return false;
+  }
+  return std::strcmp(task_name, "EthIf") == 0;
+}
+
+}  // namespace
 
 bool SystemMonitorProbe::Capture(SystemMonitorSnapshot* snapshot) const {
   if (snapshot == nullptr) {
@@ -43,13 +55,25 @@ bool SystemMonitorProbe::Capture(SystemMonitorSnapshot* snapshot) const {
     return false;
   }
 
+  bool found_stack_candidate = false;
   for (UBaseType_t i = 0; i < captured; ++i) {
+    if (ShouldIgnoreForStackAlert(task_status[i].pcTaskName)) {
+      continue;
+    }
+
     const uint32_t high_watermark =
         static_cast<uint32_t>(task_status[i].usStackHighWaterMark);
     if (high_watermark < snapshot->min_stack_high_watermark_words) {
+      found_stack_candidate = true;
       snapshot->min_stack_high_watermark_words = high_watermark;
       snapshot->min_stack_task_name = task_status[i].pcTaskName;
     }
+  }
+
+  if (!found_stack_candidate) {
+    snapshot->min_stack_high_watermark_words =
+        std::numeric_limits<uint32_t>::max();
+    snapshot->min_stack_task_name = "n/a";
   }
 
   return true;

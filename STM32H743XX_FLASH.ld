@@ -279,33 +279,33 @@ SECTIONS
   } >RAM_D2
 
   /* Ethernet DMA descriptor and RX pool sections.
-   * Place into RAM_D2 which is accessible by ETH DMA.
+   * Keep in RAM_D2 (ETH DMA accessible). Do not move to RAM_D3.
    *
    * RAM_D2 ETH reserved layout (fixed-address scheme):
-   *   0x30040000 : Rx descriptors (.RxDecripSection)
-   *   0x30040060 : Tx descriptors (.TxDecripSection)
-   *   0x30040200 : Rx pool       (.Rx_PoolSection)
+   *   0x30000000 : Rx descriptors (.RxDecripSection)
+   *   0x30000060 : Tx descriptors (.TxDecripSection)
+   *   0x30008000 : Rx pool       (.Rx_PoolSection)
    *
    * Notes:
    * - Keep descriptor sections 32-byte aligned for DMA.
-   * - If ETH_RX_DESC_CNT / ETH_TX_DESC_CNT / RX_POOL grows, this layout
-   *   must be reviewed to avoid overlap with other RAM_D2 users.
+   * - 0x30004000 is used by LWIP_RAM_HEAP_POINTER by default, so RX pool is
+   *   placed above it to avoid overlap.
    */
-  .RxDecripSection 0x30040000 (NOLOAD) :
+  .RxDecripSection 0x30000000 (NOLOAD) :
   {
     . = ALIGN(32);
     KEEP(*(.RxDecripSection))
     . = ALIGN(32);
   } >RAM_D2
 
-  .TxDecripSection 0x30040060 (NOLOAD) :
+  .TxDecripSection 0x30000060 (NOLOAD) :
   {
     . = ALIGN(32);
     KEEP(*(.TxDecripSection))
     . = ALIGN(32);
   } >RAM_D2
 
-  .Rx_PoolSection 0x30040200 (NOLOAD) :
+  .Rx_PoolSection 0x30008000 (NOLOAD) :
   {
     . = ALIGN(32);
     KEEP(*(.Rx_PoolSection))

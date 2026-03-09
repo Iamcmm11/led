@@ -66,6 +66,11 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
 
     # Add user defined libraries
 )
+# =======================================================================================
+# LibXR Log Configuration (Must be set BEFORE including LibXR.CMake)
+# =======================================================================================
+set(LIBXR_PRINTF_BUFFER_SIZE 512)  # 增大 printf 缓冲区 (默认128)
+set(XR_LOG_MESSAGE_MAX_LEN 256)    # 增大日志消息长度 (默认64)
 
 # Add LibXR
 include(${CMAKE_CURRENT_LIST_DIR}/cmake/LibXR.CMake)

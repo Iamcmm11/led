@@ -7,13 +7,6 @@ Peripherals:
     UART8:
       BaudRate: 460800
       Mode: Asynchronous
-      Buffer:
-        TX:
-          Size: 2048
-          Section: .axi_ram
-        RX:
-          Size: 128
-          Section: .axi_ram
       dma:
         dma_rx: &id001
           request_id: '2'
@@ -47,13 +40,6 @@ Peripherals:
       DMA_TX_TYPE: DMA
     USART1:
       Mode: Asynchronous
-      Buffer:
-        TX:
-          Size: 128
-          Section: .axi_ram
-        RX:
-          Size: 128
-          Section: .axi_ram
       dma:
         dma_rx: &id003
           request_id: '0'
@@ -119,5 +105,3 @@ FreeRTOS:
       Type: Default
   Heap: null
   Features: []
-Memory:
-  BufferDefaultSection: .axi_ram
