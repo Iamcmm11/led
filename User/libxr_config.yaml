@@ -1,0 +1,74 @@
+terminal_source: ''
+software_timer:
+  priority: 2
+  stack_depth: 1024
+USART:
+  usart1:
+    tx_buffer_size: 128
+    rx_buffer_size: 128
+    dma_section: ''
+    tx_queue_size: 5
+  uart8:
+    tx_buffer_size: 128
+    rx_buffer_size: 128
+    dma_section: ''
+    tx_queue_size: 5
+Terminal:
+  read_buff_size: 32
+  max_line_size: 32
+  max_arg_number: 5
+  max_history_number: 5
+SYSTEM: FreeRTOS
+FlashLayout:
+  model: STM32H743IIK6TR
+  flash_base: '0x08000000'
+  flash_size_kb: 2048
+  sectors:
+  - index: 0
+    address: '0x08000000'
+    size_kb: 128.0
+  - index: 1
+    address: '0x08020000'
+    size_kb: 128.0
+  - index: 2
+    address: '0x08040000'
+    size_kb: 128.0
+  - index: 3
+    address: '0x08060000'
+    size_kb: 128.0
+  - index: 4
+    address: '0x08080000'
+    size_kb: 128.0
+  - index: 5
+    address: '0x080A0000'
+    size_kb: 128.0
+  - index: 6
+    address: '0x080C0000'
+    size_kb: 128.0
+  - index: 7
+    address: '0x080E0000'
+    size_kb: 128.0
+  - index: 8
+    address: '0x08100000'
+    size_kb: 128.0
+  - index: 9
+    address: '0x08120000'
+    size_kb: 128.0
+  - index: 10
+    address: '0x08140000'
+    size_kb: 128.0
+  - index: 11
+    address: '0x08160000'
+    size_kb: 128.0
+  - index: 12
+    address: '0x08180000'
+    size_kb: 128.0
+  - index: 13
+    address: '0x081A0000'
+    size_kb: 128.0
+  - index: 14
+    address: '0x081C0000'
+    size_kb: 128.0
+  - index: 15
+    address: '0x081E0000'
+    size_kb: 128.0

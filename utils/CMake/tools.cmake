@@ -1,0 +1,27 @@
+macro(INCLUDE_ALL_DIR curdir)
+    file(GLOB children RELATIVE ${curdir} ${curdir}/*)
+
+    foreach(child ${children})
+        if(IS_DIRECTORY ${curdir}/${child} AND EXISTS ${curdir}/${child}/info.cmake)
+            set(SUB_DIR ${child})
+            include(${curdir}/${child}/info.cmake)
+        endif()
+    endforeach()
+endmacro()
+
+macro(SUB_ADD_SRC src)
+    foreach(item ${${src}})
+        list(APPEND ${PROJECT_NAME}_SOURCES ${item})
+    endforeach()
+endmacro()
+
+macro(SUB_ADD_INC inc)
+    foreach(item ${${inc}})
+        list(APPEND ${PROJECT_NAME}_INCLUDES ${item})
+    endforeach()
+endmacro()
+
+macro(CHECK_SUB_ENABLE enable prefix)
+    set(${enable} ${${CONFIG_PREFIX}${prefix}-${SUB_DIR}})
+    message(${CONFIG_PREFIX}${prefix}-${SUB_DIR}\ ${${enable}})
+endmacro()

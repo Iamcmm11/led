@@ -1,0 +1,6 @@
+{
+  "device": "STM32H743IIK6TR",
+  "core": "Cortex-M7",
+  "order": 0,
+  "toolchain": "GCC"
+}

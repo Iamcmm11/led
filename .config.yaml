@@ -1,0 +1,123 @@
+GPIO:
+  PE9:
+    Signal: GPIO_Output
+Peripherals:
+  ADC: {}
+  USART:
+    UART8:
+      BaudRate: 460800
+      Mode: Asynchronous
+      Buffer:
+        TX:
+          Size: 2048
+          Section: .axi_ram
+        RX:
+          Size: 128
+          Section: .axi_ram
+      dma:
+        dma_rx: &id001
+          request_id: '2'
+          peripheral: UART8_RX
+          dma_type: DMA
+          stream: DMA1_Stream2
+          direction: MEMORY
+          periph_inc: false
+          mem_inc: false
+          periph_align: byte
+          mem_align: byte
+          mode: Normal
+          priority: Low
+          fifo: Disabled
+        dma_tx: &id002
+          request_id: '3'
+          peripheral: UART8_TX
+          dma_type: DMA
+          stream: DMA1_Stream3
+          direction: PERIPH
+          periph_inc: false
+          mem_inc: false
+          periph_align: byte
+          mem_align: byte
+          mode: Normal
+          priority: Low
+          fifo: Disabled
+      DMA_RX: ENABLE
+      DMA_RX_TYPE: DMA
+      DMA_TX: ENABLE
+      DMA_TX_TYPE: DMA
+    USART1:
+      Mode: Asynchronous
+      Buffer:
+        TX:
+          Size: 128
+          Section: .axi_ram
+        RX:
+          Size: 128
+          Section: .axi_ram
+      dma:
+        dma_rx: &id003
+          request_id: '0'
+          peripheral: USART1_RX
+          dma_type: DMA
+          stream: DMA1_Stream0
+          direction: MEMORY
+          periph_inc: false
+          mem_inc: false
+          periph_align: byte
+          mem_align: byte
+          mode: Normal
+          priority: Low
+          fifo: Disabled
+        dma_tx: &id004
+          request_id: '1'
+          peripheral: USART1_TX
+          dma_type: DMA
+          stream: DMA1_Stream1
+          direction: PERIPH
+          periph_inc: false
+          mem_inc: false
+          periph_align: byte
+          mem_align: byte
+          mode: Normal
+          priority: Low
+          fifo: Disabled
+      DMA_RX: ENABLE
+      DMA_RX_TYPE: DMA
+      DMA_TX: ENABLE
+      DMA_TX_TYPE: DMA
+  SPI: {}
+  I2C: {}
+DMA:
+  Requests:
+    '0': USART1_RX
+    '1': USART1_TX
+    '2': UART8_RX
+    '3': UART8_TX
+    sNb: '4'
+  Configurations:
+    UART8_RX_2: *id001
+    UART8_TX_3: *id002
+    USART1_RX_0: *id003
+    USART1_TX_1: *id004
+Timebase:
+  Source: TIM1
+  IRQ: TIM1_UP_IRQn
+Mcu:
+  Family: STM32H7
+  Type: STM32H743IIK6TR
+FreeRTOS:
+  RTOS: FreeRTOS
+  Enabled: false
+  AllocationMethod: null
+  MemPoolSize: null
+  CorePresent: null
+  Tasks:
+    defaultTask:
+      Priority: '24'
+      StackSize: 4096B
+      EntryFunction: StartDefaultTask
+      Type: Default
+  Heap: null
+  Features: []
+Memory:
+  BufferDefaultSection: .axi_ram
